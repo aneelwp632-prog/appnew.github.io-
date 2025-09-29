@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #FF6B35;
+            --secondary-color: #1A1A1A;
+            --accent-color: #FF8C42;
+            --dark-bg: #2B2B2B;
+            --light-gray: #F5F5F5;
+            --medium-gray: #CCCCCC;
+            --text-dark: #333333;
+            --text-light: #FFFFFF;
+            --success-color: #28A745;
+            --warning-color: #FFC107;
+            --danger-color: #DC3545;
+            --info-color: #17A2B8;
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            color: var(--text-dark);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--dark-bg) 100%);
+            color: var(--text-light);
+            box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.8);
+            border-radius: 8px;
+            margin: 2px 0;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: var(--text-light);
+            border-left: 3px solid var(--text-light);
+            transform: translateX(5px);
+        }
+        
+        .main-content {
+            background-color: var(--light-gray);
+            min-height: 100vh;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            background: var(--text-light);
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: var(--text-light);
+            border-radius: 12px 12px 0 0 !important;
+            border: none;
+            font-weight: 600;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: var(--text-light);
+            border: none;
+        }
+        
+        .stat-card.blue {
+            background: linear-gradient(135deg, var(--info-color) 0%, #20c3e0 100%);
+        }
+        
+        .stat-card.green {
+            background: linear-gradient(135deg, var(--success-color) 0%, #32d74b 100%);
+        }
+        
+        .stat-card.purple {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--dark-bg) 100%);
+        }
+        
+        .stat-card.warning {
+            background: linear-gradient(135deg, var(--warning-color) 0%, #ffd93d 100%);
+            color: var(--text-dark);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--primary-color) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+        
+        .btn-secondary {
+            background: var(--medium-gray);
+            border: none;
+            color: var(--text-dark);
+        }
+        
+        .btn-success {
+            background: var(--success-color);
+            border: none;
+        }
+        
+        .btn-warning {
+            background: var(--warning-color);
+            border: none;
+            color: var(--text-dark);
+        }
+        
+        .btn-danger {
+            background: var(--danger-color);
+            border: none;
+        }
+        
+        .btn-info {
+            background: var(--info-color);
+            border: none;
+        }
+        
+        .table {
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--text-light);
+        }
+        
+        .table thead {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--dark-bg) 100%);
+            color: var(--text-light);
+        }
+        
+        .table tbody tr:hover {
+            background-color: rgba(255, 107, 53, 0.1);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 2px solid var(--medium-gray);
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.25);
+        }
+        
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: var(--text-light);
+            border-radius: 12px 12px 0 0;
+            border: none;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--dark-bg) 100%) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .badge {
+            border-radius: 6px;
+            font-weight: 500;
+        }
+        
+        .bg-primary {
+            background: var(--primary-color) !important;
+        }
+        
+        .bg-secondary {
+            background: var(--secondary-color) !important;
+        }
+        
+        .bg-success {
+            background: var(--success-color) !important;
+        }
+        
+        .bg-warning {
+            background: var(--warning-color) !important;
+            color: var(--text-dark) !important;
+        }
+        
+        .bg-danger {
+            background: var(--danger-color) !important;
+        }
+        
+        .bg-info {
+            background: var(--info-color) !important;
+        }
+        
+        .text-primary {
+            color: var(--primary-color) !important;
+        }
+        
+        .border-bottom {
+            border-bottom: 2px solid var(--primary-color) !important;
+        }
+        
+        .alert {
+            border: none;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+        
+        .alert-warning {
+            background-color: rgba(255, 193, 7, 0.1);
+            border-left-color: var(--warning-color);
+            color: #856404;
+        }
+        
+        .alert-danger {
+            background-color: rgba(220, 53, 69, 0.1);
+            border-left-color: var(--danger-color);
+            color: #721c24;
+        }
+        
+        .alert-success {
+            background-color: rgba(40, 167, 69, 0.1);
+            border-left-color: var(--success-color);
+            color: #155724;
+        }
+        
+        .alert-info {
+            background-color: rgba(23, 162, 184, 0.1);
+            border-left-color: var(--info-color);
+            color: #0c5460;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--light-gray);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color);
+        }
+        
+        /* Animation classes */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Validation error styles */
+        .validation-error {
+            border: 2px solid var(--danger-color) !important;
+            background-color: rgba(220, 53, 69, 0.05);
+        }
+        
+        .error-badge {
+            background: var(--danger-color);
+            color: var(--text-light);
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        /* File upload styles */
+        .file-upload-area {
+            border: 2px dashed var(--medium-gray);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .file-upload-area:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(255, 107, 53, 0.05);
+        }
+        
+        .file-upload-area.dragover {
+            border-color: var(--primary-color);
+            background-color: rgba(255, 107, 53, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Login to Business Management System</h5>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label">Username</label>
+                            <select class="form-select" id="loginUsername" required>
+                                <option value="admin">Admin (Full Access)</option>
+                                <option value="manager">Manager (Reports & Oversight)</option>
+                                <option value="cashier">Cashier (Sales & Basic Operations)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                            <small class="form-text text-muted">
+                                Admin: admin123 | Manager: manager123 | Cashier: cashier123
+                            </small>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="hidden">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container-fluid">
+                <span class="navbar-brand">Business Management System</span>
+                <div class="navbar-nav ms-auto">
+                    <span class="navbar-text me-3" id="userInfo"></span>
+                    <button class="btn btn-outline-light btn-sm me-2" onclick="showBackupModal()">🔄 Backup</button>
+                    <button class="btn btn-outline-light btn-sm" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Sidebar -->
+                <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                    <div class="position-sticky pt-3">
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#" onclick="showSection('dashboard')">
+                                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('parties')">
+                                    <i class="fas fa-users me-2"></i>Parties
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('products')">
+                                    <i class="fas fa-box me-2"></i>Products
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('purchases')">
+                                    <i class="fas fa-shopping-cart me-2"></i>Purchase Entry
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('sales')">
+                                    <i class="fas fa-receipt me-2"></i>Sales & Invoice
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('challan')">
+                                    <i class="fas fa-truck me-2"></i>Delivery Challan
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('expenses')">
+                                    <i class="fas fa-money-bill-wave me-2"></i>Expenses
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('payments')">
+                                    <i class="fas fa-credit-card me-2"></i>Payments
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('ledger')">
+                                    <i class="fas fa-book me-2"></i>Party Ledger
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('reports')">
+                                    <i class="fas fa-chart-bar me-2"></i>Reports
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('analytics')">
+                                    <i class="fas fa-chart-line me-2"></i>Advanced Analytics
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('validation')">
+                                    <i class="fas fa-shield-alt me-2"></i>System Validation
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+
+                <!-- Main Content -->
+                <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                    <!-- Dashboard Section -->
+                    <div id="dashboardSection" class="content-section">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">Dashboard</h1>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-3 mb-3">
+                                <div class="card stat-card">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-users fa-2x mb-2"></i>
+                                        <h3 id="totalParties">0</h3>
+                                        <p class="mb-0">Total Parties</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="card stat-card blue">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-box fa-2x mb-2"></i>
+                                        <h3 id="totalProducts">0</h3>
+                                        <p class="mb-0">Total Products</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="card stat-card green">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-shopping-cart fa-2x mb-2"></i>
+                                        <h3 id="todayPurchases">₹0</h3>
+                                        <p class="mb-0">Today's Purchases</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="card stat-card purple">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-chart-line fa-2x mb-2"></i>
+                                        <h3 id="todaySales">₹0</h3>
+                                        <p class="mb-0">Today's Sales</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="card stat-card">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-exclamation-triangle fa-2x mb-2"></i>
+                                        <h3 id="lowStockProducts">0</h3>
+                                        <p class="mb-0">Low Stock Items</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Profit/Loss Summary -->
+                        <div class="row mb-4">
+                            <div class="col-md-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="mb-0">Profit & Loss Summary</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row text-center">
+                                            <div class="col-md-2">
+                                                <h5 class="text-danger">₹<span id="totalPurchases">0</span></h5>
+                                                <small>Total Purchases</small>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <h5 class="text-success">₹<span id="totalSales">0</span></h5>
+                                                <small>Total Sales</small>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <h5 class="text-warning">₹<span id="totalExpenses">0</span></h5>
+                                                <small>Total Expenses</small>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <h5 class="text-primary">₹<span id="netProfit">0</span></h5>
+                                                <small>Net Profit</small>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <h5 class="text-info"><span id="profitMargin">0</span>%</h5>
+                                                <small>Profit Margin</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Parties Section -->
+                    <div id="partiesSection" class="content-section hidden">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">Parties Management</h1>
+                            <button class="btn btn-primary" onclick="showAddPartyModal()">
+                                <i class="fas fa-plus me-2"></i>Add Party
+                            </button>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Type</th>
+                                                <th>Contact</th>
+                                                <th>Phone</th>
+                                                <th>Balance</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="partiesTableBody">
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Section -->
+                    <div id="productsSection" class="content-section hidden">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">Products Management</h1>
+                            <button class="btn btn-primary" onclick="showAddProductModal()">
+                                <i class="fas fa-plus me-2"></i>Add Product
+                            </button>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Code</th>
+                                                <th>Category</th>
+                                                <th>Stock</th>
+                                                <th>Purchase Price</th>
+                                                <th>Selling Price</th>
+                                                <th>QR Code</th>
+                                                <th>Files</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="productsTableBody">
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Purchase Entry Section -->
+                    <div id="purchasesSection" class="content-section hidden">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">Purchase Entry</h1>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-body">
+                                <form id="purchaseForm">
+                                    <div class="row mb-3">
+                                        <div class="col-md-4">
+                                            <label class="form-label">Invoice No</label>
+                                            <input type="text" class="form-control" id="invoiceNo" required>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Supplier</label>
+                                            <select class="form-select" id="supplierId" required>
+                                                <option value="">Select Supplier</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Purchase Date</label>
+                                            <input type="date" class="form-control" id="purchaseDate" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="card mb-3">
+                                        <div class="card-header d-flex justify-content-between align-items-center">
+                                            <h6 class="mb-0">Purchase Items</h6>
+                                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="addPurchaseItem()">
+                                                <i class="fas fa-plus"></i> Add Item
+                                            </button>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="purchaseItems">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-8"></div>
+                                        <div class="col-md-4">
+                                            <div class="card">
+                                                <div class="card-body">
+                                                    <div class="row mb-2">
+                                                        <div class="col-6"><strong>Subtotal:</strong></div>
+                                                        <div class="col-6 text-end">₹<span id="subtotal">0.00</span></div>
+                                                    </div>
+                                                    <div class="row mb-2">
+                                                        <div class="col-6">Discount:</div>
+                                                        <div class="col-6">
+                                                            <input type="number" class="form-control form-control-sm" id="discount" value="0" onchange="calculateTotal()">
+                                                        </div>
+                                                    </div>
+                                                    <div class="row mb-2">
+                                                        <div class="col-6">Tax (GST):</div>
+                                                        <div class="col-6">
+                                                            <select class="form-select form-select-sm" id="taxRate" onchange="calculateTotal()">
+                                                                <option value="0">No Tax</option>
+                                                                <option value="5">GST 5%</option>
+                                                                <option value="12">GST 12%</option>
+                                                                <option value="18">GST 18%</option>
+                                                                <option value="28">GST 28%</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row mb-2">
+                                                        <div class="col-6">Tax Amount:</div>
+                                                        <div class="col-6">
+                                                            <input type="number" class="form-control form-control-sm" id="taxAmount" value="0" readonly>
+                                                        </div>
+                                                    </div>
+                                                    <hr>
+                                                    <div class="row mb-3">
+                                                        <div class="col-6"><strong>Total:</strong></div>
+                                                        <div class="col-6 text-end"><strong>₹<span id="totalAmount">0.00</span></strong></div>
+                                                    </div>
+                                                    <div class="row mb-2">
+                                                        <div class="col-6">Paid Amount:</div>
+                                                        <div class="col-6">
+                                                            <input type="number" class="form-control form-control-sm" id="paidAmount" value="0">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="text-end">
+                                        <button type="submit" class="btn btn-success me-2">
+                                            <i class="fas fa-save me-2"></i>Save Purchase
+                                        </button>
+                                        <button type="button" class="btn btn-info me-2" onclick="generatePurchasePDF()">
+                                            <i class="fas fa-file-pdf me-2"></i>Download PDF
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" onclick="attachFiles('purchase')">
+                                            <i class="fas fa-paperclip me-2"></i>Attach Files
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sales & Invoice Section -->
+                    <div id="salesSection" class="content-section hidden">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">Sales & Invoice Generation</h1>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-body">
+                                <form id="salesForm">
+                                    <div class="row mb-3">
+                                        <div class="col-md-4">
+                                            <label class="form-label">Invoice No</label>
+                                            <input type="text" class="form-control" id="salesInvoiceNo" required>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Customer</label>
+                                            <select class="form-select" id="customerId" required>
+                                                <option value="">Select Customer</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Sale Date</label>
+                                            <input type="date" class="form-control" id="saleDate" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="card mb-3">
+                                        <div class="card-header d-flex justify-content-between align-items-center">
+                                            <h6 class="mb-0">Sale Items</h6>
+                                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="addSaleItem()">
+                                                <i class="fas fa-plus"></i> Add Item
+                                            </button>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="saleItems">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-8"></div>
+                                        <div class="col-md-4">
+                                            <div class="card">
+                                                <div class="card-body">
+                                                    <div class="row mb-2">
+                                                        <div class="col-6"><strong>Subtotal:</strong></div>
+                                                        <div class="col-6 text-end">₹<span id="salesSubtotal">0.00</span></div>
+                                                    </div>
+                                                    <div class="row mb-2">
+                                                        <div class="col-6">Discount:</div>
+                                                        <div class="col-6">
+                                                            <input type="number" class="form-control form-control-sm" id="salesDiscount" value="0" onchange="calculateSalesTotal()">
+                                                        </div>
+                                                    </div>
+                                                    <div class="row mb-2">
+                                                        <div class="col-6">Tax (GST):</div>
+                                                        <div class="col-6">
+                                                            <select class="form-select form-select-sm" id="salesTaxRate" onchange="calculateSalesTotal()">
+                                                                <option value="0">No Tax</option>
+                                                                <option value="5">GST 5%</option>
+                                                                <option value="12">GST 12%</option>
+                                                                <option value="18">GST 18%</option>
+                                                                <option value="28">GST 28%</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row mb-2">
+                                                        <div class="col-6">Tax Amount:</div>
+                                                        <div class="col-6">
+                                                            <input type="number" class="form-control form-control-sm" id="salesTaxAmount" value="0" readonly>
+                                                        </div>
+                                                    </div>
+                                                    <hr>
+                                                    <div class="row mb-3">
+                                                        <div class="col-6"><strong>Total:</strong></div>
+                                                        <div class="col-6 text-end"><strong>₹<span id="salesTotalAmount">0.00</span></strong></div>
+                                                    </div>
+                                                    <div class="row mb-2">
+                                                        <div class="col-6">Paid Amount:</div>
+                                                        <div class="col-6">
+                                                            <input type="number" class="form-control form-control-sm" id="salesPaidAmount" value="0">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="text-end">
+                                        <button type="submit" class="btn btn-success me-2">
+                                            <i class="fas fa-save me-2"></i>Save Sale & Generate Invoice
+                                        </button>
+                                        <button type="button" class="btn btn-info me-2" onclick="generateAdvancedInvoicePDF()">
+                                            <i class="fas fa-file-pdf me-2"></i>Download PDF
+                                        </button>
+                                        <button type="button" class="btn btn-warning me-2" onclick="emailInvoice()">
+                                            <i class="fas fa-envelope me-2"></i>Email Invoice
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" onclick="attachFiles('sale')">
+                                            <i class="fas fa-paperclip me-2"></i>Attach Files
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Challan Section -->
+                    <div id="challanSection" class="content-section hidden">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">Delivery Challan</h1>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-body">
+                                <form id="challanForm">
+                                    <div class="row mb-3">
+                                        <div class="col-md-4">
+                                            <label class="form-label">Challan No</label>
+                                            <input type="text" class="form-control" id="challanNo" required>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Party</label>
+                                            <select class="form-select" id="challanPartyId" required>
+                                                <option value="">Select Party</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Delivery Date</label>
+                                            <input type="date" class="form-control" id="deliveryDate" required>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Delivery Address</label>
+                                            <textarea class="form-control" id="deliveryAddress" rows="3"></textarea>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Transport Details</label>
+                                            <textarea class="form-control" id="transportDetails" rows="3" placeholder="Vehicle No, Driver Name, etc."></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="card mb-3">
+                                        <div class="card-header d-flex justify-content-between align-items-center">
+                                            <h6 class="mb-0">Items to Deliver</h6>
+                                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="addChallanItem()">
+                                                <i class="fas fa-plus"></i> Add Item
+                                            </button>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="challanItems">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="text-end">
+                                        <button type="submit" class="btn btn-success me-2">
+                                            <i class="fas fa-save me-2"></i>Create Delivery Challan
+                                        </button>
+                                        <button type="button" class="btn btn-info me-2" onclick="generateAdvancedChallanPDF()">
+                                            <i class="fas fa-file-pdf me-2"></i>Download PDF
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" onclick="attachFiles('challan')">
+                                            <i class="fas fa-paperclip me-2"></i>Attach Files
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Expenses Section -->
+                    <div id="expensesSection" class="content-section hidden">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">Expense Management</h1>
+                            <button class="btn btn-primary" onclick="showAddExpenseModal()">
+                                <i class="fas fa-plus me-2"></i>Add Expense
+                            </button>
+                        </div>
+                        
+                        <!-- Expense Categories -->
+                        <div class="row mb-4">
+                            <div class="col-md-3">
+                                <div class="card text-center">
+                                    <div class="card-body">
+                                        <i class="fas fa-home fa-2x text-primary mb-2"></i>
+                                        <h6>Rent & Utilities</h6>
+                                        <h5 id="rentExpenses">₹0</h5>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card text-center">
+                                    <div class="card-body">
+                                        <i class="fas fa-users fa-2x text-success mb-2"></i>
+                                        <h6>Salary</h6>
+                                        <h5 id="salaryExpenses">₹0</h5>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card text-center">
+                                    <div class="card-body">
+                                        <i class="fas fa-car fa-2x text-warning mb-2"></i>
+                                        <h6>Transport</h6>
+                                        <h5 id="transportExpenses">₹0</h5>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card text-center">
+                                    <div class="card-body">
+                                        <i class="fas fa-ellipsis-h fa-2x text-info mb-2"></i>
+                                        <h6>Others</h6>
+                                        <h5 id="otherExpenses">₹0</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Category</th>
+                                                <th>Description</th>
+                                                <th>Amount</th>
+                                                <th>Receipt</th>
+                                                <th>Files</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="expensesTableBody">
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payments Section -->
+                    <div id="paymentsSection" class="content-section hidden">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">Payment Tracking</h1>
+                            <button class="btn btn-primary" onclick="showAddPaymentModal()">
+                                <i class="fas fa-plus me-2"></i>Record Payment
+                            </button>
+                        </div>
+                        
+                        <!-- Overdue Alerts -->
+                        <div class="alert alert-warning" id="overdueAlert" style="display: none;">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <span id="overdueMessage"></span>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="mb-0">Outstanding Payments</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table class="table table-sm">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Customer</th>
+                                                        <th>Amount</th>
+                                                        <th>Days</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="overdueTableBody">
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="mb-0">Recent Payments</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table class="table table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Date</th>
+                                                        <th>Customer</th>
+                                                        <th>Amount</th>
+                                                        <th>Method</th>
+                                                        <th>Reference</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="paymentsTableBody">
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Validation Section -->
+                    <div id="validationSection" class="content-section hidden">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">System Validation & Bug Check</h1>
+                            <button class="btn btn-primary" onclick="runSystemValidation()">
+                                <i class="fas fa-play me-2"></i>Run Full System Check
+                            </button>
+                        </div>
+                        
+                        <!-- Validation Results -->
+                        <div class="row mb-4">
+                            <div class="col-md-3">
+                                <div class="card stat-card warning">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-exclamation-triangle fa-2x mb-2"></i>
+                                        <h3 id="totalErrors">0</h3>
+                                        <p class="mb-0">Total Issues Found</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card stat-card">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-users fa-2x mb-2"></i>
+                                        <h3 id="partyErrors">0</h3>
+                                        <p class="mb-0">Party Issues</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card stat-card blue">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-boxes fa-2x mb-2"></i>
+                                        <h3 id="stockErrors">0</h3>
+                                        <p class="mb-0">Stock Issues</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card stat-card green">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-file-invoice fa-2x mb-2"></i>
+                                        <h3 id="invoiceErrors">0</h3>
+                                        <p class="mb-0">Invoice Issues</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Validation Progress -->
+                        <div class="card mb-4" id="validationProgress" style="display: none;">
+                            <div class="card-header">
+                                <h6 class="mb-0">Validation Progress</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="progress mb-2">
+                                    <div class="progress-bar" id="progressBar" role="progressbar" style="width: 0%"></div>
+                                </div>
+                                <p class="mb-0" id="progressText">Starting validation...</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Validation Results Details -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="mb-0">Critical Issues</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="criticalIssues"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="mb-0">Warnings</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="warningIssues"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Detailed Validation Report -->
+                        <div class="card mt-4">
+                            <div class="card-header">
+                                <h6 class="mb-0">Detailed Validation Report</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Type</th>
+                                                <th>Severity</th>
+                                                <th>Description</th>
+                                                <th>Record ID</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="validationReportBody">
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity Log Section -->
+                    <div id="activitySection" class="content-section hidden">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">User Activity Log</h1>
+                            <div>
+                                <select class="form-select" id="activityFilter" onchange="loadActivityLog()">
+                                    <option value="all">All Activities</option>
+                                    <option value="sale">Sales</option>
+                                    <option value="purchase">Purchases</option>
+                                    <option value="expense">Expenses</option>
+                                    <option value="payment">Payments</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Timestamp</th>
+                                                <th>User</th>
+                                                <th>Action</th>
+                                                <th>Entity</th>
+                                                <th>Description</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="activityTableBody">
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Analytics Section -->
+                    <div id="analyticsSection" class="content-section hidden">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">Advanced Analytics</h1>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="mb-0">Sales Trend (Last 6 Months)</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="salesChart" width="400" height="200"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="mb-0">Top Customers</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="topCustomers"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="mb-0">Top Products</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="topProducts"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="mb-0">Expense Breakdown</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="expenseChart" width="400" height="200"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Enhanced Reports Section -->
+                    <div id="reportsSection" class="content-section hidden">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">Reports</h1>
+                        </div>
+                        
+                    <!-- Reports Section -->
+                    <div id="reportsSection" class="content-section hidden">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">Reports & Analytics</h1>
+                        </div>
+                        
+                        <!-- Report Cards -->
+                        <div class="row mb-4">
+                            <div class="col-md-4 mb-3">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="mb-0"><i class="fas fa-chart-line me-2"></i>Profit & Loss Report</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="profitLossReport">
+                                            <div class="row text-center">
+                                                <div class="col-12 mb-2">
+                                                    <h4 class="text-success">₹<span id="reportNetProfit">0</span></h4>
+                                                    <small>Net Profit</small>
+                                                </div>
+                                                <div class="col-6">
+                                                    <strong>₹<span id="reportTotalSales">0</span></strong>
+                                                    <br><small>Total Sales</small>
+                                                </div>
+                                                <div class="col-6">
+                                                    <strong>₹<span id="reportTotalPurchases">0</span></strong>
+                                                    <br><small>Total Purchases</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="mb-0"><i class="fas fa-users me-2"></i>Party Balance Report</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table class="table table-sm">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Party</th>
+                                                        <th>Type</th>
+                                                        <th>Balance</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="partyBalanceReportBody">
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="mb-0"><i class="fas fa-boxes me-2"></i>Stock Report</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table class="table table-sm">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Product</th>
+                                                        <th>Stock</th>
+                                                        <th>Status</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="stockReportBody">
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Party Ledger Section -->
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0"><i class="fas fa-book me-2"></i>Party Ledger</h6>
+                                        <select class="form-select" style="width: auto;" id="ledgerPartySelect" onchange="loadPartyLedger()">
+                                            <option value="">Select Party for Ledger</option>
+                                        </select>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table class="table table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Date</th>
+                                                        <th>Description</th>
+                                                        <th>Debit</th>
+                                                        <th>Credit</th>
+                                                        <th>Balance</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="partyLedgerBody">
+                                                    <tr>
+                                                        <td colspan="5" class="text-center text-muted">Select a party to view ledger</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Party Modal -->
+    <div class="modal fade" id="addPartyModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Party</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addPartyForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Name *</label>
+                                <input type="text" class="form-control" name="name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Type *</label>
+                                <select class="form-select" name="type" required>
+                                    <option value="">Select Type</option>
+                                    <option value="supplier">Supplier</option>
+                                    <option value="customer">Customer</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Contact Person</label>
+                                <input type="text" class="form-control" name="contact_person">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Phone</label>
+                                <input type="text" class="form-control" name="phone">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" name="email">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Address</label>
+                            <textarea class="form-control" name="address" rows="2"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">GSTIN</label>
+                                <input type="text" class="form-control" name="gstin">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Opening Balance</label>
+                                <input type="number" class="form-control" name="opening_balance" value="0">
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Save Party</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div class="modal fade" id="addProductModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Product</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addProductForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Product Name *</label>
+                                <input type="text" class="form-control" name="name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Product Code</label>
+                                <input type="text" class="form-control" name="code">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Category</label>
+                                <input type="text" class="form-control" name="category">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Unit</label>
+                                <select class="form-select" name="unit">
+                                    <option value="PCS">PCS</option>
+                                    <option value="KG">KG</option>
+                                    <option value="LTR">LTR</option>
+                                    <option value="MTR">MTR</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Purchase Price</label>
+                                <input type="number" class="form-control" name="purchase_price" value="0">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Selling Price</label>
+                                <input type="number" class="form-control" name="selling_price" value="0">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Opening Stock</label>
+                                <input type="number" class="form-control" name="stock_quantity" value="0">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Min Stock Level</label>
+                                <input type="number" class="form-control" name="min_stock_level" value="0">
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Save Product</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Backup Modal -->
+    <div class="modal fade" id="backupModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Data Backup & Restore</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Backup Data</h6>
+                            <p class="text-muted">Download all your business data as JSON file</p>
+                            <button class="btn btn-primary" onclick="downloadBackup()">
+                                <i class="fas fa-download me-2"></i>Download Backup
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Restore Data</h6>
+                            <p class="text-muted">Upload a backup file to restore data</p>
+                            <input type="file" class="form-control mb-2" id="restoreFile" accept=".json">
+                            <button class="btn btn-warning" onclick="restoreBackup()">
+                                <i class="fas fa-upload me-2"></i>Restore Backup
+                            </button>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="alert alert-info">
+                        <strong>Cloud Backup:</strong> For automatic cloud backup, upgrade to Pro version!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp/Email Modal -->
+    <div class="modal fade" id="emailModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Send Invoice</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="emailForm">
+                        <div class="mb-3">
+                            <label class="form-label">Send via Email</label>
+                            <input type="email" class="form-control" id="customerEmail" placeholder="customer@example.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" id="emailMessage" rows="3" placeholder="Thank you for your business..."></textarea>
+                        </div>
+                        <div class="text-end">
+                            <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-envelope me-2"></i>Send Email
+                            </button>
+                        </div>
+                    </form>
+                    <hr>
+                    <div class="text-center">
+                        <button class="btn btn-success" onclick="sendWhatsApp()">
+                            <i class="fab fa-whatsapp me-2"></i>Send via WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Expense Modal -->
+    <div class="modal fade" id="addExpenseModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Expense</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addExpenseForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Category *</label>
+                                <select class="form-select" name="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="rent">Rent & Utilities</option>
+                                    <option value="salary">Salary</option>
+                                    <option value="transport">Transport</option>
+                                    <option value="marketing">Marketing</option>
+                                    <option value="maintenance">Maintenance</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Amount *</label>
+                                <input type="number" class="form-control" name="amount" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Date *</label>
+                                <input type="date" class="form-control" name="expense_date" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Payment Method</label>
+                                <select class="form-select" name="payment_method">
+                                    <option value="cash">Cash</option>
+                                    <option value="bank">Bank Transfer</option>
+                                    <option value="card">Card</option>
+                                    <option value="cheque">Cheque</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description *</label>
+                            <textarea class="form-control" name="description" rows="2" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Receipt/Reference</label>
+                            <input type="text" class="form-control" name="reference_no" placeholder="Receipt number or reference">
+                        </div>
+                        <div class="text-end">
+                            <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Save Expense</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Payment Modal -->
+    <div class="modal fade" id="addPaymentModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Record Payment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addPaymentForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Customer *</label>
+                                <select class="form-select" name="party_id" required>
+                                    <option value="">Select Customer</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Amount *</label>
+                                <input type="number" class="form-control" name="amount" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Payment Date *</label>
+                                <input type="date" class="form-control" name="payment_date" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Payment Method</label>
+                                <select class="form-select" name="payment_method">
+                                    <option value="cash">Cash</option>
+                                    <option value="bank">Bank Transfer</option>
+                                    <option value="card">Card</option>
+                                    <option value="cheque">Cheque</option>
+                                    <option value="upi">UPI</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Reference Type</label>
+                            <select class="form-select" name="reference_type">
+                                <option value="sale">Against Sale Invoice</option>
+                                <option value="advance">Advance Payment</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Reference Number</label>
+                            <input type="text" class="form-control" name="reference_no" placeholder="Invoice number or reference">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" name="description" rows="2" placeholder="Payment details..."></textarea>
+                        </div>
+                        <div class="text-end">
+                            <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Record Payment</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code Modal -->
+    <div class="modal fade" id="qrCodeModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Product QR Code</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div id="qrCodeContainer"></div>
+                    <p class="mt-3">Scan this QR code for quick product entry</p>
+                    <button class="btn btn-primary" onclick="downloadQR()">Download QR Code</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- File Upload Modal -->
+    <div class="modal fade" id="fileUploadModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Attach Files</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Upload New Files</h6>
+                            <div class="file-upload-area" id="fileUploadArea">
+                                <i class="fas fa-cloud-upload-alt fa-3x mb-3 text-muted"></i>
+                                <p class="mb-2">Drag and drop files here or click to browse</p>
+                                <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" style="display: none;">
+                                <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('fileInput').click()">
+                                    <i class="fas fa-folder-open me-2"></i>Choose Files
+                                </button>
+                            </div>
+                            <small class="text-muted">Supported: PDF, Images, Word documents (Max 5MB each)</small>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Attached Files</h6>
+                            <div id="attachedFilesList" class="border rounded p-3" style="min-height: 200px; max-height: 300px; overflow-y: auto;">
+                                <p class="text-muted text-center">No files attached</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <div id="uploadProgress" style="display: none;">
+                            <div class="progress mb-2">
+                                <div class="progress-bar" id="uploadProgressBar" role="progressbar" style="width: 0%"></div>
+                            </div>
+                            <p class="mb-0" id="uploadProgressText">Uploading...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="uploadFiles()">
+                        <i class="fas fa-upload me-2"></i>Upload Files
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PDF Preview Modal -->
+    <div class="modal fade" id="pdfPreviewModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">PDF Preview</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" style="height: 70vh; overflow: auto;">
+                    <div id="pdfPreviewContent" class="text-center">
+                        <p class="text-muted">Loading PDF preview...</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="downloadPdfBtn">
+                        <i class="fas fa-download me-2"></i>Download PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
